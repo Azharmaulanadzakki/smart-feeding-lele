@@ -1,0 +1,118 @@
+{
+  "dijalankanPada": "2026-12-10T06:41:44.184Z",
+  "totalBerkas": 18,
+  "totalTes": 190,
+  "lulus": 190,
+  "gagal": 0,
+  "durasiMs": 24265,
+  "berkas": [
+    {
+      "nama": "src/App.test.tsx",
+      "tes": 6,
+      "lulus": 6,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/database/Database.test.ts",
+      "tes": 14,
+      "lulus": 14,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/graph/Graph.test.ts",
+      "tes": 16,
+      "lulus": 16,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/linkedlist/LinkedList.test.ts",
+      "tes": 15,
+      "lulus": 15,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/queue/Queue.test.ts",
+      "tes": 10,
+      "lulus": 10,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/recursion/Recursive.test.ts",
+      "tes": 13,
+      "lulus": 13,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/stack/Stack.test.ts",
+      "tes": 14,
+      "lulus": 14,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/stack/StackViz.test.tsx",
+      "tes": 4,
+      "lulus": 4,
+      "gagal": 0
+    },
+    {
+      "nama": "src/ds/tree/Tree.test.ts",
+      "tes": 15,
+      "lulus": 15,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/commandWorker.test.ts",
+      "tes": 5,
+      "lulus": 5,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/db/masterData.test.ts",
+      "tes": 9,
+      "lulus": 9,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/formulas.test.ts",
+      "tes": 22,
+      "lulus": 22,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/markdown.test.ts",
+      "tes": 9,
+      "lulus": 9,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/password.test.ts",
+      "tes": 14,
+      "lulus": 14,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/pendaftaran.test.ts",
+      "tes": 8,
+      "lulus": 8,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/penjadwal.test.ts",
+      "tes": 7,
+      "lulus": 7,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/perangkatVirtual.test.ts",
+      "tes": 5,
+      "lulus": 5,
+      "gagal": 0
+    },
+    {
+      "nama": "src/lib/testing.test.ts",
+      "tes": 4,
+      "lulus": 4,
+      "gagal": 0
+    }
+  ]
+}

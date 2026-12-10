@@ -1,0 +1,500 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* ==========================================================================
+   Smart Feeding — sistem desain biru/putih.
+   Palet diturunkan dari tema air tambak: biru tenang untuk aksi utama,
+   putih untuk permukaan kerja, abu-biru dingin untuk garis dan latar.
+   Satu-satunya keluarga huruf: Poppins.
+   ========================================================================== */
+
+:root {
+  --radius: 0.5rem;
+
+  --background: #f5f8fb;
+  --foreground: #0f1d2b;
+
+  --card: #ffffff;
+  --card-foreground: #0f1d2b;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f1d2b;
+
+  --primary: #0b6fa4;
+  --primary-foreground: #ffffff;
+
+  --secondary: #eaf2f8;
+  --secondary-foreground: #10405c;
+
+  --muted: #eff4f8;
+  --muted-foreground: #5b7285;
+
+  --accent: #e3f0f9;
+  --accent-foreground: #0b4a6f;
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: #dce6ee;
+  --input: #d3dfe9;
+  --ring: #0b6fa4;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #33485c;
+  --sidebar-accent: #eaf2f8;
+  --sidebar-accent-foreground: #0b4a6f;
+  --sidebar-border: #e4ecf3;
+
+  /* Warna status operasional, dipakai terbatas. */
+  --ok: #12704a;
+  --ok-soft: #e6f3ec;
+  --warn: #b54708;
+  --warn-soft: #fdf1e3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-sans: 'Poppins', 'Segoe UI', Roboto, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  /* Semua angka rata kolom. */
+  .tnum,
+  td,
+  th,
+  time,
+  output,
+  input[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* --- Permukaan kerja --- */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 2px rgb(15 29 43 / 0.04);
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .label {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* --- Tabel --- */
+  .tabel {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .tabel caption {
+    text-align: left;
+    padding: 0 0 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .tabel th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: #fafcfe;
+    white-space: nowrap;
+  }
+
+  .tabel td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .tabel tbody tr:hover {
+    background: #fafcfe;
+  }
+
+  .tabel tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .tabel tfoot td {
+    border-top: 1px solid var(--border);
+    border-bottom: none;
+    font-weight: 600;
+  }
+
+  /* --- Kontrol (padanan visual komponen shadcn) --- */
+  .input {
+    width: 100%;
+    height: 2.25rem;
+    background: var(--card);
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    padding: 0 0.65rem;
+    font-size: 13px;
+    color: var(--foreground);
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .input::placeholder {
+    color: #8fa3b5;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px rgb(11 111 164 / 0.12);
+  }
+
+  .input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: var(--radius-md);
+    padding: 0 0.75rem;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--foreground);
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--secondary);
+    border-color: #c6d6e3;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-utama {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn-utama:hover:not(:disabled) {
+    background: #095c88;
+    border-color: #095c88;
+  }
+
+  .btn-warn {
+    color: var(--destructive);
+    border-color: #f0c9c4;
+    background: var(--card);
+  }
+
+  .btn-warn:hover:not(:disabled) {
+    background: #fdf3f2;
+    border-color: #e5aaa3;
+  }
+
+  .btn-kecil {
+    height: 1.75rem;
+    padding: 0 0.5rem;
+    font-size: 12px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* --- Penanda status --- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+    background: var(--card);
+    white-space: nowrap;
+  }
+
+  .chip-ok {
+    border-color: #bfe0cd;
+    color: var(--ok);
+    background: var(--ok-soft);
+  }
+
+  .chip-warn {
+    border-color: #f3d3b0;
+    color: var(--warn);
+    background: var(--warn-soft);
+  }
+
+  .chip-aksen {
+    border-color: #bfdcf0;
+    color: var(--accent-foreground);
+    background: var(--accent);
+  }
+
+  .tautan {
+    color: var(--primary);
+    text-decoration: none;
+  }
+
+  .tautan:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* --- Dokumen Markdown di /lab/docs --- */
+  .dokumen {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .dokumen h2 {
+    font-size: 1.25rem;
+    margin: 2rem 0 0.6rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dokumen h3 {
+    font-size: 1rem;
+    margin: 1.5rem 0 0.4rem;
+  }
+
+  .dokumen h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 1.2rem 0 0.3rem;
+  }
+
+  .dokumen p {
+    margin: 0.65rem 0;
+  }
+
+  .dokumen ul,
+  .dokumen ol {
+    margin: 0.65rem 0 0.65rem 1.15rem;
+    list-style: revert;
+  }
+
+  .dokumen li {
+    margin: 0.25rem 0;
+  }
+
+  .dokumen code {
+    background: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.86em;
+    color: var(--accent-foreground);
+  }
+
+  .dokumen pre {
+    background: #0f1d2b;
+    color: #e6eef5;
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 0.9rem 0;
+  }
+
+  .dokumen pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .dokumen table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 13px;
+  }
+
+  .dokumen th,
+  .dokumen td {
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .dokumen th {
+    background: #fafcfe;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+  }
+
+  .dokumen blockquote {
+    border-left: 3px solid var(--primary);
+    background: #f7fbfe;
+    padding: 0.5rem 0.9rem;
+    margin: 1rem 0;
+    color: var(--muted-foreground);
+  }
+
+  .dokumen hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.6rem 0;
+  }
+}
+
+/* Animasi hanya untuk menandai langkah struktur data di laboratorium. */
+@keyframes sorot-masuk {
+  from {
+    background-color: var(--accent);
+    border-color: var(--primary);
+  }
+  to {
+    background-color: transparent;
+    border-color: var(--border);
+  }
+}
+
+@keyframes sorot-tekan {
+  0% {
+    background-color: var(--accent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.sorot-baru {
+  animation: sorot-masuk 900ms ease-out 1;
+}
+
+.sorot-langkah {
+  animation: sorot-tekan 700ms ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c6d6e3 transparent;
+}
