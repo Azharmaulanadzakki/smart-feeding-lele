@@ -3,7 +3,6 @@
 Aplikasi web pengelolaan pakan tambak lele, sekaligus **laboratorium tujuh struktur data** untuk
 naskah jurnal PETISI. Aplikasi ini mendampingi simulasi perangkat ESP32 di Wokwi.
 
-- **Aplikasi daring:** https://smart-feeding-lele-app.web.app
 - Antarmuka dan komentar: Bahasa Indonesia
 - Seluruh kode: TypeScript `strict`
 - Satu-satunya huruf: **Poppins**
