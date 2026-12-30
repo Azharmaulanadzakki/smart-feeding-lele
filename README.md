@@ -158,7 +158,7 @@ pemberian peran admin sengaja tidak tersedia di aplikasi dan tetap lewat dashboa
 Beberapa pengaman: email duplikat ditolak, admin terakhir tidak bisa diturunkan atau dihapus, dan
 akun sendiri tidak bisa dihapus dari daftar.
 
-### 3.7 Akun demo (mode lokal)
+### 3.7 Akun bawaan
 
 | Email | Kata sandi | Peran |
 | --- | --- | --- |
@@ -166,8 +166,11 @@ akun sendiri tidak bisa dihapus dari daftar.
 | `operator@tambak.id` | `operator123` | operator |
 | `viewer@tambak.id` | `viewer123` | viewer |
 
-Kata sandi disimpan sebagai hash bcrypt (cost 10) di `src/lib/db/seed.ts`, bukan sebagai teks biasa.
-Daftar ini hanya untuk mode demo; pada mode Supabase akun dibuat lewat dashboard Supabase.
+Kata sandi disimpan sebagai hash bcrypt (cost 10) — di `src/lib/db/seed.ts` untuk mode demo, dan di
+Supabase Auth untuk mode produksi. Ketiga akun di proyek Supabase `ntohcqtpnutvyglynxay` sudah
+diset ke kredensial ini lewat Admin API (tanpa mengirim email, sehingga tidak terkena rate limit).
+
+Ganti kata sandi ini sebelum pemakaian produksi yang sesungguhnya.
 
 ---
 
